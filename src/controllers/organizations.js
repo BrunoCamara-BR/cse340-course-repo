@@ -27,6 +27,8 @@ const processNewOrganizationForm = async (req, res) => {
   const logoFileName = "placeholder-logo.png";
 
   const organizationId = await createOrganization(name, description, contactEmail, logoFileName);
+  req.flash("success", "Organization added successfully");
+
   res.redirect(`/organization/${organizationId}`);
 };
 
