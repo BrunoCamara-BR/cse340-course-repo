@@ -4,13 +4,15 @@ import { showHomePage } from "./controllers/index.js";
 import {
   showOrganizationsPage,
   processNewOrganizationForm,
-  organizationValidation
+  organizationValidation,
+  showOrganizationDetailsPage,
+  showNewOrganizationFrom,
+  showEditOrganizationForm,
+  processEditOrganizationForm
 } from "./controllers/organizations.js";
 import { showProjectsPage, showProjectDetailsPage } from "./controllers/projects.js";
 import { showCategoriesPage, showCategoryPage } from "./controllers/categories.js";
 import { testErroPage } from "./controllers/erros.js";
-import { showOrganizationDetailsPage } from "./controllers/organizations.js";
-import { showNewOrganizationFrom } from "./controllers/organizations.js";
 
 const router = express.Router();
 
@@ -37,5 +39,13 @@ router.get("/new-organization", showNewOrganizationFrom);
 // Route to handle new organization form submission
 // Add validation
 router.post("/new-organization", organizationValidation, processNewOrganizationForm);
+
+// Route to edit Organization
+router.get("/edit-organization/:id", showEditOrganizationForm);
+
+// Route to edit Organization from form submission
+router.post("/edit-organization/:id",organizationValidation, processEditOrganizationForm);
+
+
 
 export default router;

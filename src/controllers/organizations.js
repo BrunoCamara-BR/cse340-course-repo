@@ -1,4 +1,9 @@
-import { getAllOrganizations, getOrganizationDetails, createOrganization } from "../models/organizations.js";
+import {
+  getAllOrganizations,
+  getOrganizationDetails,
+  createOrganization,
+  updateOrganization
+} from "../models/organizations.js";
 import { getProjectsByOrganizationId } from "../models/projects.js";
 import { body, validationResult } from "express-validator";
 
@@ -7,25 +12,25 @@ import { body, validationResult } from "express-validator";
 
 const organizationValidation = [
   body("name")
-  .trim()
-  .notEmpty()
-  .withMessage("Organization name is required")
-  .isLength({ min: 3, max: 150})
-  .withMessage("Organization name must be between 3 and 150 characters"),
-  
+    .trim()
+    .notEmpty()
+    .withMessage("Organization name is required")
+    .isLength({ min: 3, max: 150 })
+    .withMessage("Organization name must be between 3 and 150 characters"),
+
   body("description")
-  .trim()
-  .notEmpty()
-  .withMessage("Organization description is required")
-  .isLength({max:500})
-  .withMessage("Organization description cannot exceed 500 character"),
+    .trim()
+    .notEmpty()
+    .withMessage("Organization description is required")
+    .isLength({ max: 500 })
+    .withMessage("Organization description cannot exceed 500 character"),
 
   body("contactEmail")
-  .normalizeEmail()
-  .notEmpty()
-  .withMessage("Constact email is required")
-  .isEmail()
-  .withMessage("Please provide a valid email address")
+    .normalizeEmail()
+    .notEmpty()
+    .withMessage("Constact email is required")
+    .isEmail()
+    .withMessage("Please provide a valid email address")
 ];
 
 const showOrganizationsPage = async (req, res) => {
@@ -54,14 +59,14 @@ const processNewOrganizationForm = async (req, res) => {
   const results = validationResult(req);
   if (!results.isEmpty()) {
     // Validation failed - loop through erros
-    results.array().forEach( error => {
+    results.array().forEach((error) => {
       req.flash("error", error.msg);
     });
 
     // Redirect back to the new organization form
     return res.redirect("/new-organization");
   }
-  
+
   const { name, description, contactEmail } = req.body;
   const logoFileName = "placeholder-logo.png";
 
@@ -71,10 +76,42 @@ const processNewOrganizationForm = async (req, res) => {
   res.redirect(`/organization/${organizationId}`);
 };
 
+const showEditOrganizationForm = async (req, res) => {
+  const organizationId = req.params.id;
+  const organizationDetails = await getOrganizationDetails(organizationId);
+
+  const title = "Edit Organization";
+  res.render("edit-organization", { title, organizationDetails });
+};
+
+const processEditOrganizationForm = async (req, res) => {
+  // Check for validation erros
+  const results = validationResult(req);
+  if (!results.isEmpty()) {
+    // Validation failed - loop through erros
+    results.array().forEach((error) => {
+      req.flash("error", error.msg);
+    });
+
+    // Redirect back to the edit organization form
+    return res.redirect("/edit-organization/" + req.params.id);
+  }
+
+  const organizationId = req.params.id;
+  const { name, description, contactEmail, logoFilename } = req.body;
+  await updateOrganization(organizationId, name, description, contactEmail, logoFilename);
+
+  req.flash("success", "Organization update successfully!");
+
+  res.redirect(`/organization/${organizationId}`);
+};
+
 export {
   showOrganizationsPage,
   showOrganizationDetailsPage,
   showNewOrganizationFrom,
   processNewOrganizationForm,
-  organizationValidation
+  organizationValidation,
+  showEditOrganizationForm,
+  processEditOrganizationForm
 };
