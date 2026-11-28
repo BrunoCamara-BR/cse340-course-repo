@@ -1,7 +1,11 @@
 import express from "express";
 
 import { showHomePage } from "./controllers/index.js";
-import { showOrganizationsPage, processNewOrganizationForm } from "./controllers/organizations.js";
+import {
+  showOrganizationsPage,
+  processNewOrganizationForm,
+  organizationValidation
+} from "./controllers/organizations.js";
 import { showProjectsPage, showProjectDetailsPage } from "./controllers/projects.js";
 import { showCategoriesPage, showCategoryPage } from "./controllers/categories.js";
 import { testErroPage } from "./controllers/erros.js";
@@ -31,6 +35,7 @@ router.get("/category/:id", showCategoryPage);
 router.get("/new-organization", showNewOrganizationFrom);
 
 // Route to handle new organization form submission
-router.post("/new-organization", processNewOrganizationForm);
+// Add validation
+router.post("/new-organization", organizationValidation, processNewOrganizationForm);
 
 export default router;
