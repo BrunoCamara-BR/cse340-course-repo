@@ -17,8 +17,11 @@
       <a href="/project/<%=project.project_id%>">
         <%= project.title %>
       </a>
-    </li>
 
+
+      <p> <a href="/assign-categories/<%= project.project_id %>">Edit Categories</a></p>
+
+    </li>
     <% }); %>
   </ul>
 

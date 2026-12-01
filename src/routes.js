@@ -17,8 +17,14 @@ import {
   processNewProjectForm,
   projectValidation
 } from "./controllers/projects.js";
-import { showCategoriesPage, showCategoryPage } from "./controllers/categories.js";
+import {
+  showCategoriesPage,
+  showCategoryPage,
+  showAssignCategoriesForm,
+  processAssignCategoriesForm
+} from "./controllers/categories.js";
 import { testErroPage } from "./controllers/erros.js";
+import { assignCategoryToProject } from "./models/categories.js";
 
 const router = express.Router();
 
@@ -57,5 +63,11 @@ router.get("/new-project", showNewProjectForm);
 
 // Route to handle new project form submission
 router.post("/new-project", projectValidation, processNewProjectForm);
+
+// Route to assign categories page
+router.get("/assign-categories/:projectId", showAssignCategoriesForm);
+
+// Route to assign categories
+router.post("/assign-categories/:projectId", processAssignCategoriesForm);
 
 export default router;

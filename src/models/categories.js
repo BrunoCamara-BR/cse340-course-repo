@@ -38,4 +38,28 @@ const getCategoriesByProjectId = async (projectId) => {
   return result.rows;
 };
 
-export { getAllCategories, getCategoryById, getCategoriesByProjectId };
+const assignCategoryToProject = async (projectId, categoryId) => {
+  const query = `
+        INSERT INTO project_category (category_id, project_id)
+        VALUES ($1, $2);
+    `;
+
+  const queryParams = [categoryId, projectId];
+  await db.query(query, queryParams);
+};
+
+const updateCategoryAssignments = async (projectId, categoryIds) => {
+  const deleteQuery = `
+    DELETE FROM project_category
+    WHERE  project_id = $1;
+  `;
+
+  const queryParams = [projectId];
+  await db.query(deleteQuery, queryParams);
+
+  for (const categoryId of categoryIds) {
+    await assignCategoryToProject(projectId, categoryId);
+  }
+};
+
+export { getAllCategories, getCategoryById, getCategoriesByProjectId, assignCategoryToProject, updateCategoryAssignments };
