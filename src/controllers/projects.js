@@ -1,5 +1,5 @@
 import { getCategoriesByProjectId } from "../models/categories.js";
-import { getUpcomingProjects, getProjectDetails, createProject } from "../models/projects.js";
+import { getUpcomingProjects, getProjectDetails, createProject, updateProject } from "../models/projects.js";
 import { getAllOrganizations } from "../models/organizations.js";
 import { body, validationResult } from "express-validator";
 
@@ -92,10 +92,32 @@ const processNewProjectForm = async (req, res) => {
   }
 };
 
+const showEditProjectForm = async (req, res) => {
+  const projectId = req.params.id;
+  const projectDetails = await getProjectDetails(projectId);
+  const allOrganizations = await getAllOrganizations();
+  const title = "Edit Project";
+
+  res.render("edit-project", { title, projectId, projectDetails, allOrganizations });
+};
+
+const processEditProjectForm = async (req, res) => {
+  const projectId = req.params.id;
+  const { organizationId, title, description, location, date } = req.body;
+
+  const update = await updateProject(projectId, organizationId, title, description, location, date);
+
+  req.flash("success", "The project has been updated");
+
+  res.redirect(`/project/${update}`);
+};
+
 export {
   showProjectsPage,
   showProjectDetailsPage,
   showNewProjectForm,
   processNewProjectForm,
-  projectValidation
+  projectValidation,
+  showEditProjectForm,
+  processEditProjectForm
 };
