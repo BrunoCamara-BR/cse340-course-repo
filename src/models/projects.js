@@ -1,5 +1,4 @@
 import db from "./db.js";
-import { query } from "express-validator";
 
 const getUpcomingProjects = async (number_of_projects) => {
   const query = `

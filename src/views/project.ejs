@@ -6,6 +6,8 @@
 
   <p><a href="/edit-project/<%= projectDetails.project_id %>">Edit Project</a></p>
 
+  <p> <a href="/assign-categories/<%= projectDetails.project_id %>">Edit Categories</a></p>
+
   <%= projectDetails.date.toLocaleDateString("en-US", { month: "short" , day: "numeric" , year: "numeric"
                     , timeZone: "UTC" } ) %>:
   <%= projectDetails.title %> <br> <strong>Description: </strong>

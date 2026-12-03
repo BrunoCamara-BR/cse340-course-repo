@@ -23,14 +23,27 @@ const organizationValidation = [
     .notEmpty()
     .withMessage("Organization description is required")
     .isLength({ max: 500 })
-    .withMessage("Organization description cannot exceed 500 character"),
+    .withMessage("Organization description cannot exceed 500 characters"),
 
   body("contactEmail")
-    .normalizeEmail()
+    .trim()
     .notEmpty()
-    .withMessage("Constact email is required")
+    .withMessage("Contact email is required")
+    .isLength({ max: 255 })
+    .withMessage("Contact email cannot exceed 255 characters")
     .isEmail()
     .withMessage("Please provide a valid email address")
+    .normalizeEmail()
+];
+
+const editOrganizationValidation = [
+  ...organizationValidation,
+  body("logoFilename")
+    .trim()
+    .notEmpty()
+    .withMessage("Logo filename is required")
+    .isLength({ max: 255 })
+    .withMessage("Logo filename cannot exceed 255 characters")
 ];
 
 const showOrganizationsPage = async (req, res) => {
@@ -49,7 +62,7 @@ const showOrganizationDetailsPage = async (req, res) => {
   res.render("organization", { title, organizationDetails, projects });
 };
 
-const showNewOrganizationFrom = async (req, res) => {
+const showNewOrganizationForm = async (req, res) => {
   const title = "Add new Organization";
   res.render("new-organization", { title });
 };
@@ -101,7 +114,7 @@ const processEditOrganizationForm = async (req, res) => {
   const { name, description, contactEmail, logoFilename } = req.body;
   await updateOrganization(organizationId, name, description, contactEmail, logoFilename);
 
-  req.flash("success", "Organization update successfully!");
+  req.flash("success", "Organization updated successfully!");
 
   res.redirect(`/organization/${organizationId}`);
 };
@@ -109,9 +122,10 @@ const processEditOrganizationForm = async (req, res) => {
 export {
   showOrganizationsPage,
   showOrganizationDetailsPage,
-  showNewOrganizationFrom,
+  showNewOrganizationForm,
   processNewOrganizationForm,
   organizationValidation,
+  editOrganizationValidation,
   showEditOrganizationForm,
   processEditOrganizationForm
 };

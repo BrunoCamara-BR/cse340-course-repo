@@ -62,4 +62,38 @@ const updateCategoryAssignments = async (projectId, categoryIds) => {
   }
 };
 
-export { getAllCategories, getCategoryById, getCategoriesByProjectId, assignCategoryToProject, updateCategoryAssignments };
+const createCategory = async (name) => {
+  const query = `
+  INSERT INTO category (name)
+  VALUES ($1)
+  RETURNING category_id;
+`;
+
+  const result = await db.query(query, [name]);
+
+  return result.rows[0].category_id;
+};
+
+const updateCategory = async (categoryId, name) => {
+  const query = `
+  UPDATE category
+  SET name = $2
+  WHERE category_id = $1
+  RETURNING category_id;
+`;
+
+  const queryParams = [categoryId, name];
+  const result = await db.query(query, queryParams);
+
+  return result.rows[0].category_id;
+};
+
+export {
+  getAllCategories,
+  getCategoryById,
+  getCategoriesByProjectId,
+  assignCategoryToProject,
+  updateCategoryAssignments,
+  createCategory,
+  updateCategory
+};

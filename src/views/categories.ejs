@@ -4,6 +4,9 @@
   <h1>
     <%= title %>
   </h1>
+
+<div><a href="/new-category">New Category</a></div>
+
   <nav>
     <% categories.forEach( category=> {%>
     <a href="/category/<%=category.category_id%>">

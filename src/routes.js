@@ -5,8 +5,9 @@ import {
   showOrganizationsPage,
   processNewOrganizationForm,
   organizationValidation,
+  editOrganizationValidation,
   showOrganizationDetailsPage,
-  showNewOrganizationFrom,
+  showNewOrganizationForm,
   showEditOrganizationForm,
   processEditOrganizationForm
 } from "./controllers/organizations.js";
@@ -23,10 +24,14 @@ import {
   showCategoriesPage,
   showCategoryPage,
   showAssignCategoriesForm,
-  processAssignCategoriesForm
+  processAssignCategoriesForm,
+  showNewCategoryForm,
+  processNewCategoryForm,
+  showEditCategoryForm,
+  processEditCategoryForm,
+  categoryValidation
 } from "./controllers/categories.js";
 import { testErroPage } from "./controllers/erros.js";
-import { assignCategoryToProject } from "./models/categories.js";
 
 const router = express.Router();
 
@@ -48,7 +53,7 @@ router.get("/project/:id", showProjectDetailsPage);
 router.get("/category/:id", showCategoryPage);
 
 // Router for new organization page
-router.get("/new-organization", showNewOrganizationFrom);
+router.get("/new-organization", showNewOrganizationForm);
 
 // Route to handle new organization form submission
 // Add validation
@@ -58,7 +63,7 @@ router.post("/new-organization", organizationValidation, processNewOrganizationF
 router.get("/edit-organization/:id", showEditOrganizationForm);
 
 // Route to edit Organization from form submission
-router.post("/edit-organization/:id", organizationValidation, processEditOrganizationForm);
+router.post("/edit-organization/:id", editOrganizationValidation, processEditOrganizationForm);
 
 // Route for new project page
 router.get("/new-project", showNewProjectForm);
@@ -76,6 +81,18 @@ router.post("/assign-categories/:projectId", processAssignCategoriesForm);
 router.get("/edit-project/:id", showEditProjectForm);
 
 // Router to edit Project Process
-router.post("/edit-project/:id", processEditProjectForm);
+router.post("/edit-project/:id", projectValidation, processEditProjectForm);
+
+// Router to create new Category pages
+router.get("/new-category", showNewCategoryForm);
+
+// Router to create create process
+router.post("/new-category", categoryValidation, processNewCategoryForm);
+
+// Router to edit category page
+router.get("/edit-category/:id", showEditCategoryForm);
+
+// Router to edit category process
+router.post("/edit-category/:id", categoryValidation, processEditCategoryForm);
 
 export default router;
