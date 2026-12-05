@@ -33,6 +33,8 @@ import {
 } from "./controllers/categories.js";
 import { testErroPage } from "./controllers/erros.js";
 
+import { showUserRegistrationForm, processUserRegistrationForm } from "./controllers/users.js";
+
 const router = express.Router();
 
 router.get("/", showHomePage);
@@ -94,5 +96,9 @@ router.get("/edit-category/:id", showEditCategoryForm);
 
 // Router to edit category process
 router.post("/edit-category/:id", categoryValidation, processEditCategoryForm);
+
+// User registration routes
+router.get("/register", showUserRegistrationForm);
+router.post("/register", processUserRegistrationForm);
 
 export default router;
