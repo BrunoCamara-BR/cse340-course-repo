@@ -32,8 +32,13 @@ import {
   categoryValidation
 } from "./controllers/categories.js";
 import { testErroPage } from "./controllers/erros.js";
-
-import { showUserRegistrationForm, processUserRegistrationForm } from "./controllers/users.js";
+import {
+  showUserRegistrationForm,
+  processUserRegistrationForm,
+  showLoginForm,
+  processLoginForm,
+  processLogout
+} from "./controllers/users.js";
 
 const router = express.Router();
 
@@ -100,5 +105,14 @@ router.post("/edit-category/:id", categoryValidation, processEditCategoryForm);
 // User registration routes
 router.get("/register", showUserRegistrationForm);
 router.post("/register", processUserRegistrationForm);
+
+// Router to login
+router.get("/login", showLoginForm);
+
+// Router to login process
+router.post("/login", processLoginForm);
+
+// Router to logout
+router.get("/logout", processLogout);
 
 export default router;

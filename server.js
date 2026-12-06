@@ -17,17 +17,17 @@ const __dirname = path.dirname(__filename);
 const app = express();
 
 // Set up session management
-app.use(session ({
-  secret:SESSION_SECRET,
-  resave: false,
-  saveUninitialized: true,
-  cookie: {maxAge: 60 * 60 * 1000 } // Session expires after 1 hour of inactivity
-
-}));
+app.use(
+  session({
+    secret: SESSION_SECRET,
+    resave: false,
+    saveUninitialized: true,
+    cookie: { maxAge: 60 * 60 * 1000 } // Session expires after 1 hour of inactivity
+  })
+);
 
 // Use flash message middleware
 app.use(flash);
-
 
 /**
  * Set EJS as the templating engine
@@ -61,6 +61,12 @@ app.use((req, res, next) => {
 // Middleware to make NODE_ENV available to all templates
 
 app.use((req, res, next) => {
+  res.locals.isLoggedIn = false;
+
+  if (req.session && req.session.user) {
+    res.locals.isLoggedIn = true;
+  }
+
   res.locals.NODE_ENV = NODE_ENV;
   next();
 });
