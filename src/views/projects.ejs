@@ -3,7 +3,11 @@
   <h1>
     <%= title %>
   </h1>
-  <p><a href="/new-project">Add a New Service Project</a></p>
+  <p>
+    <% if (user && user.role_name === 'admin') { %>
+    <a href="/new-project">Add a New Service Project</a>
+    <% } %>
+  </p>
 
   <h2> The next five upcoming projects</h2>
   <ul>

@@ -82,6 +82,17 @@ const showDashboard = async (req, res) => {
   });
 };
 
+const requireRole = (role) => {
+  return (req, res, next) => {
+    if (req.session && req.session.user && req.session.user.role_name === role) {
+      next();
+    } else {
+      req.flash("error", "You do not have permission to access this page.");
+      return res.redirect("/");
+    }
+  };
+};
+
 export {
   showUserRegistrationForm,
   processUserRegistrationForm,
@@ -89,5 +100,6 @@ export {
   processLoginForm,
   processLogout,
   requireLogin,
-  showDashboard
+  showDashboard,
+  requireRole
 };

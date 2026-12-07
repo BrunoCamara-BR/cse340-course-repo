@@ -5,7 +5,11 @@
     <%= title %>
   </h1>
 
-<div><a href="/new-category">New Category</a></div>
+  <div>
+    <% if (user && user.role_name === 'admin') { %>
+    <a href="/new-category">New Category</a>
+    <% } %>
+  </div>
 
   <nav>
     <% categories.forEach( category=> {%>
