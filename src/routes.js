@@ -37,7 +37,9 @@ import {
   processUserRegistrationForm,
   showLoginForm,
   processLoginForm,
-  processLogout
+  processLogout,
+  requireLogin,
+  showDashboard
 } from "./controllers/users.js";
 
 const router = express.Router();
@@ -114,5 +116,8 @@ router.post("/login", processLoginForm);
 
 // Router to logout
 router.get("/logout", processLogout);
+
+// Protect dashboard
+router.get("/dashboard", requireLogin, showDashboard);
 
 export default router;
