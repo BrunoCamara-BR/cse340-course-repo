@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+
+<main>
+  <h1><%= title %></h1>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Username</th>
+        <th>Email</th>
+        <th>role</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% allUsers.forEach( user => { %>
+      <tr>
+        <td> <%= user.name %> </td>
+        <td> <%= user.email %></td>
+        <td> <%= user.role_name %></td>
+      </tr>
+      <%} ) %>
+    </tbody>
+  </table>
+</main>
+
+<%- include('partials/footer') %>

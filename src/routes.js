@@ -40,7 +40,8 @@ import {
   processLogout,
   requireLogin,
   showDashboard,
-  requireRole
+  requireRole,
+  usersPage
 } from "./controllers/users.js";
 
 const router = express.Router();
@@ -125,5 +126,8 @@ router.get("/logout", processLogout);
 
 // Protect dashboard
 router.get("/dashboard", requireLogin, showDashboard);
+
+// Router to user Management page
+router.get("/users", requireRole("admin"), usersPage);
 
 export default router;
