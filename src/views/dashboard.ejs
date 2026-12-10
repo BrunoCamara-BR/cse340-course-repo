@@ -11,6 +11,43 @@
   <div><a href="/users">Users</a></div>
   <% } %>
 
+  <div>
+    <h2>Projects you are volunteering for</h2>
+  </div>
+
+  <% if(userProjectsVolunteer.length === 0) {  %>
+  <p>
+    You are not volunteering for any projects yet.
+  </p>
+  <% } else { %>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Project</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% userProjectsVolunteer.forEach(project => {%>
+      <tr>
+        <td><a href="/project/<%= project.project_id %>"><%= project.title %></a></td>
+        <td>
+          <form action="/volunteer/<%= project.project_id %>" method="post">
+            <input type="hidden" name="action" value="remove">
+
+            <input type="hidden" name="pageRedirect" value="dashboard">
+
+            <button type="submit">Leave project</button>
+          </form>
+        </td>
+      </tr>
+      <% })%>
+    </tbody>
+  </table>
+  <% }%>
+
+
 </main>
 
 <%- include('partials/footer') %>

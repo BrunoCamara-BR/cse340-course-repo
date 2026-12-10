@@ -1,5 +1,12 @@
 import bcrypt from "bcrypt";
-import { createUser, authenticateUser, getAllUsers } from "../models/users.js";
+import {
+  createUser,
+  authenticateUser,
+  getAllUsers,
+  addUserToProject,
+  removeUserFromProject,
+  getUserProject
+} from "../models/users.js";
 
 const showUserRegistrationForm = (req, res) => {
   res.render("register", { title: "Register" });
@@ -75,10 +82,14 @@ const requireLogin = (req, res, next) => {
 
 const showDashboard = async (req, res) => {
   const user = req.session.user;
+
+  const userProjectsVolunteer = await getUserProject(user.email);
+
   res.render("dashboard", {
     title: "Dashboard",
     name: user.name,
-    email: user.email
+    email: user.email,
+    userProjectsVolunteer
   });
 };
 
@@ -103,6 +114,30 @@ const usersPage = async (req, res) => {
   res.render("users", { title: "User Management", allUsers });
 };
 
+const processVolunteer = async (req, res) => {
+  const projectId = req.params.id;
+  const userEmail = req.session.user.email;
+  const action = req.body.action;
+  const pageRedirect = req.body.pageRedirect;
+
+  if (action === "add") {
+    await addUserToProject(userEmail, projectId);
+    req.flash("success", "You have successfully joined this project.");
+  } else if (action === "remove") {
+    await removeUserFromProject(userEmail, projectId);
+    req.flash("success", "You have successfully left this project.");
+  } else {
+    req.flash("error", "Invalid action.");
+  }
+
+  if (pageRedirect === "dashboard") {
+    res.redirect("/dashboard");
+  } else {
+    // Project/:id
+    res.redirect(`/project/${projectId}`);
+  }
+};
+
 export {
   showUserRegistrationForm,
   processUserRegistrationForm,
@@ -112,5 +147,6 @@ export {
   requireLogin,
   showDashboard,
   requireRole,
-  usersPage
+  usersPage,
+  processVolunteer
 };

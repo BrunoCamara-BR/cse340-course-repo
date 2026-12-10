@@ -75,4 +75,63 @@ const getAllUsers = async () => {
   return result.rows;
 };
 
-export { createUser, authenticateUser, getAllUsers };
+const addUserToProject = async (email, projectId) => {
+  const user = await findUserByEmail(email);
+
+  if (!user) {
+    return [];
+  }
+
+  const query = `
+    INSERT INTO project_volunteer (user_id, project_id)
+    VALUES ($1, $2)
+    ON CONFLICT (project_id, user_id) DO NOTHING
+    RETURNING *;
+  `;
+
+  const queryParams = [user.user_id, projectId];
+  const result = await db.query(query, queryParams);
+
+  return result.rows;
+};
+
+const removeUserFromProject = async (email, projectId) => {
+  const user = await findUserByEmail(email);
+
+  if (!user) {
+    return [];
+  }
+
+  const query = `
+    DELETE FROM project_volunteer
+    WHERE user_id = $1 AND project_id = $2
+    RETURNING *;
+  `;
+
+  const queryParams = [user.user_id, projectId];
+  const result = await db.query(query, queryParams);
+
+  return result.rows;
+};
+
+const getUserProject = async (email) => {
+  const user = await findUserByEmail(email);
+
+  if (!user) {
+    return [];
+  }
+
+  const query = `
+    SELECT p.*
+    FROM project p
+    JOIN project_volunteer pv ON p.project_id = pv.project_id
+    WHERE pv.user_id = $1
+  `;
+
+  const queryParams = [user.user_id];
+  const result = await db.query(query, queryParams);
+
+  return result.rows;
+};
+
+export { createUser, authenticateUser, getAllUsers, addUserToProject, removeUserFromProject, getUserProject };

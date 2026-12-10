@@ -2,6 +2,7 @@ import { getCategoriesByProjectId } from "../models/categories.js";
 import { getUpcomingProjects, getProjectDetails, createProject, updateProject } from "../models/projects.js";
 import { getAllOrganizations } from "../models/organizations.js";
 import { body, validationResult } from "express-validator";
+import { getUserProject } from "../models/users.js";
 
 const projectValidation = [
   body("title")
@@ -52,7 +53,15 @@ const showProjectDetailsPage = async (req, res) => {
   const categoryByProject = await getCategoriesByProjectId(projectId);
   const title = "Project Details";
 
-  res.render("project", { title, projectDetails, categoryByProject });
+  let isVolunteer = false;
+
+  if (req.session && req.session.user) {
+    const userProjects = await getUserProject(req.session.user.email);
+
+    isVolunteer = userProjects.some((project) => project.project_id === Number(projectId));
+  }
+
+  res.render("project", { title, projectDetails, categoryByProject, isVolunteer });
 };
 
 const showNewProjectForm = async (req, res) => {

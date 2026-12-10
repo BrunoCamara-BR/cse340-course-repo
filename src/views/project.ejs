@@ -4,6 +4,32 @@
     <%= title %>
   </h1>
 
+  <% if (isLoggedIn) { %>
+
+  <form action="/volunteer/<%= projectDetails.project_id %>" method="POST">
+
+    <% if (isVolunteer) { %>
+
+    <p>You are volunteering for this project.</p>
+
+    <input type="hidden" name="action" value="remove">
+
+    <input type="hidden" name="pageRedirect" value="project">
+
+    <button type="submit">Leave this project</button>
+
+    <% } else { %>
+
+    <input type="hidden" name="action" value="add">
+
+    <input type="hidden" name="pageRedirect" value="project">
+
+    <button type="submit">Volunteer for this project</button>
+
+    <% } %>
+
+  </form>
+  <% } %>
   <p>
     <% if (user && user.role_name === 'admin') { %>
     <a href="/edit-project/<%= projectDetails.project_id %>">Edit Project</a>

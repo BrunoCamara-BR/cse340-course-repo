@@ -41,7 +41,8 @@ import {
   requireLogin,
   showDashboard,
   requireRole,
-  usersPage
+  usersPage,
+  processVolunteer
 } from "./controllers/users.js";
 
 const router = express.Router();
@@ -129,5 +130,8 @@ router.get("/dashboard", requireLogin, showDashboard);
 
 // Router to user Management page
 router.get("/users", requireRole("admin"), usersPage);
+
+// Route to join or leave a service project
+router.post("/volunteer/:id", requireLogin, processVolunteer);
 
 export default router;
